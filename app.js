@@ -317,11 +317,6 @@ function loadNewSong() {
     audioPlayer.src = `data/audio/${gameState.currentSong.filename}`;
     audioPlayer.currentTime = 0;
     
-    // Log when audio is ready
-    audioPlayer.addEventListener('canplaythrough', () => {
-        console.log('Audio ready, duration:', audioPlayer.duration);
-    }, { once: true });
-    
     // Handle audio errors
     audioPlayer.addEventListener('error', (e) => {
         console.error('Error loading audio:', gameState.currentSong.filename, e);
@@ -420,8 +415,6 @@ playBtn.addEventListener('click', () => {
     else if (gameState.snippetFinished && gameState.currentStartTime > 0) {
         gameState.snippetFinished = false;
         
-        console.log('Replaying from:', gameState.currentStartTime);
-        
         // Use smart seek for replay too
         seekAndPlay(gameState.currentStartTime, SNIPPET_DURATION * 1000);
         return;
@@ -445,8 +438,6 @@ function startNewSnippet() {
         const maxStart = Math.max(0, audioPlayer.duration - SNIPPET_DURATION);
         const targetTime = Math.random() * maxStart;
         gameState.snippetFinished = false;
-        
-        console.log('Starting snippet at:', targetTime, 'duration:', audioPlayer.duration);
         
         // Use smart seek with validation
         seekAndPlay(targetTime, SNIPPET_DURATION * 1000);
